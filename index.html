@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>10th Standard Science Quiz</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #000000 0%, #0a1628 50%, #000814 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #fff;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            padding: 30px;
+            background: rgba(0, 47, 108, 0.3);
+            border-radius: 15px;
+            margin-bottom: 30px;
+            border: 2px solid #0066ff;
+            box-shadow: 0 0 30px rgba(0, 102, 255, 0.5),
+                        inset 0 0 20px rgba(0, 102, 255, 0.2);
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from {
+                box-shadow: 0 0 20px rgba(0, 102, 255, 0.5),
+                            inset 0 0 15px rgba(0, 102, 255, 0.2);
+            }
+            to {
+                box-shadow: 0 0 40px rgba(0, 102, 255, 0.8),
+                            inset 0 0 25px rgba(0, 102, 255, 0.4);
+            }
+        }
+
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 0 0 20px rgba(0, 150, 255, 0.8);
+            color: #00bfff;
+        }
+
+        .score-board {
+            display: flex;
+            justify-content: space-around;
+            padding: 20px;
+            background: rgba(0, 47, 108, 0.2);
+            border-radius: 10px;
+            margin-bottom: 30px;
+            border: 2px solid #0066ff;
+            box-shadow: 0 0 20px rgba(0, 102, 255, 0.3);
+        }
+
+        .score-item {
+            text-align: center;
+        }
+
+        .score-item h3 {
+            font-size: 1.2em;
+            color: #00bfff;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px rgba(0, 191, 255, 0.6);
+        }
+
+        .score-value {
+            font-size: 2em;
+            font-weight: bold;
+            text-shadow: 0 0 15px rgba(0, 191, 255, 0.8);
+        }
+
+        .question-card {
+            background: rgba(10, 25, 47, 0.6);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border: 2px solid #0066ff;
+            box-shadow: 0 0 15px rgba(0, 102, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .question-card:hover {
+            box-shadow: 0 0 25px rgba(0, 150, 255, 0.5);
+            transform: translateY(-2px);
+        }
+
+        .question-number {
+            display: inline-block;
+            background: linear-gradient(135deg, #0066ff, #00bfff);
+            color: #fff;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            box-shadow: 0 0 10px rgba(0, 102, 255, 0.5);
+        }
+
+        .question-text {
+            font-size: 1.1em;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            color: #e0e0e0;
+        }
+
+        .options {
+            display: grid;
+            gap: 12px;
+        }
+
+        .option {
+            background: rgba(0, 47, 108, 0.4);
+            border: 2px solid #0066ff;
+            border-radius: 10px;
+            padding: 15px 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1em;
+            color: #fff;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .option:before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(0, 150, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .option:hover:before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .option:hover {
+            background: rgba(0, 47, 108, 0.6);
+            box-shadow: 0 0 15px rgba(0, 150, 255, 0.4);
+            transform: translateX(5px);
+        }
+
+        .option span {
+            position: relative;
+            z-index: 1;
+        }
+
+        .option.correct {
+            background: rgba(0, 200, 83, 0.3);
+            border-color: #00c853;
+            box-shadow: 0 0 20px rgba(0, 200, 83, 0.6);
+            animation: correctPulse 0.6s ease;
+        }
+
+        .option.wrong {
+            background: rgba(255, 23, 68, 0.3);
+            border-color: #ff1744;
+            box-shadow: 0 0 20px rgba(255, 23, 68, 0.6);
+            animation: wrongShake 0.6s ease;
+        }
+
+        .option.disabled {
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+
+        @keyframes correctPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes wrongShake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        .question-score {
+            text-align: right;
+            margin-top: 15px;
+            font-size: 1.1em;
+            font-weight: bold;
+            padding: 10px;
+            border-radius: 5px;
+            display: none;
+        }
+
+        .question-score.show {
+            display: block;
+        }
+
+        .question-score.correct-score {
+            color: #00ff00;
+            text-shadow: 0 0 10px rgba(0, 255, 0, 0.8);
+        }
+
+        .question-score.wrong-score {
+            color: #ff1744;
+            text-shadow: 0 0 10px rgba(255, 23, 68, 0.8);
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 30px;
+            background: rgba(0, 47, 108, 0.3);
+            border-radius: 15px;
+            margin: 20px 0;
+            overflow: hidden;
+            border: 2px solid #0066ff;
+            box-shadow: 0 0 15px rgba(0, 102, 255, 0.3);
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #0066ff, #00bfff);
+            width: 0%;
+            transition: width 0.5s ease;
+            box-shadow: 0 0 20px rgba(0, 150, 255, 0.8);
+        }
+
+        .scroll-indicator {
+            text-align: center;
+            padding: 20px;
+            margin: 20px 0;
+            color: #00bfff;
+            font-size: 1.1em;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-10px);
+            }
+            60% {
+                transform: translateY(-5px);
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.8em;
+            }
+            
+            .score-board {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .question-text {
+                font-size: 1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎓 10th Standard Science Quiz</h1>
+        </div>
+
+        <div class="score-board">
+            <div class="score-item">
+                <h3>Total Questions</h3>
+                <div class="score-value" id="totalQuestions">202</div>
+            </div>
+            <div class="score-item">
+                <h3>Attempted</h3>
+                <div class="score-value" id="attempted">0</div>
+            </div>
+            <div class="score-item">
+                <h3>Correct</h3>
+                <div class="score-value" style="color: #00ff00;" id="correct">0</div>
+            </div>
+            <div class="score-item">
+                <h3>Wrong</h3>
+                <div class="score-value" style="color: #ff1744;" id="wrong">0</div>
+            </div>
+            <div class="score-item">
+                <h3>Score</h3>
+                <div class="score-value" style="color: #ffd700;" id="score">0/202</div>
+            </div>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressBar"></div>
+        </div>
+
+        <div class="scroll-indicator">
+            ⬇️ Scroll Down to Start Quiz ⬇️
+        </div>
+
+        <div id="questionsContainer"></div>
+    </div>
+
+    <script>
+        const questions = [
+            {"q": "Inertia of a body depends on", "options": ["weight of the object", "acceleration due to gravity", "mass of the object", "Both a & b"], "answer": "c"},
+            {"q": "Impulse is equals to", "options": ["rate of change of momentum", "rate of force and time", "change of momentum", "rate of change of mass"], "answer": "c"},
+            {"q": "Newton's III law is applicable", "options": ["for a body is at rest", "for a body in motion", "both a & b", "only for bodies with equal masses"], "answer": "c"},
+            {"q": "Plotting a graph for momentum on the X-axis and time on Y-axis. slope of momentum-time graph gives", "options": ["Impulsive force", "Acceleration", "Force", "Rate of force"], "answer": "c"},
+            {"q": "In which of the following sport the turning of effect of force used", "options": ["swimming", "tennis", "cycling", "hockey"], "answer": "b"},
+            {"q": "The unit of 'g' is m s⁻². It can be also expressed as", "options": ["cm s⁻¹", "N kg⁻¹", "N m kg⁻²", "cm s⁻²"], "answer": "b"},
+            {"q": "One kilogram force equals to", "options": ["9.8 dyne", "9.8 × 10⁴ N", "98 × 10⁴ dyne", "980 dyne"], "answer": "b"},
+            {"q": "The mass of a body is measured on planet Earth as M kg. When it is taken to a planet of radius half that of the Earth then its value will be____kg", "options": ["4 M", "2 M", "M/4", "M"], "answer": "d"},
+            {"q": "If the Earth shrinks to 50% of its real radius its mass remaining the same, the weight of a body on the Earth will", "options": ["decrease by 50%", "increase by 50%", "decrease by 25%", "increase by 300%"], "answer": "b"},
+            {"q": "To project the rockets which of the following principle(s) is /(are) required?", "options": ["Newton's third law of motion", "Newton's law of gravitation", "law of conservation of linear momentum", "both a and c"], "answer": "d"},
+            {"q": "The refractive index of four substances A, B, C and D are 1.31, 1.43, 1.33, 2.4 respectively. The speed of light is maximum in", "options": ["A", "B", "C", "D"], "answer": "a"},
+            {"q": "Where should an object be placed so that a real and inverted image of same size is obtained by a convex lens", "options": ["f", "2f", "infinity", "between f and 2f"], "answer": "b"},
+            {"q": "A small bulb is placed at the principal focus of a convex lens. When the bulb is switched on, the lens will produce", "options": ["a convergent beam of light", "a divergent beam of light", "a parallel beam of light", "a coloured beam of light"], "answer": "c"},
+            {"q": "Magnification of a convex lens is", "options": ["Positive", "negative", "either positive or negative", "zero"], "answer": "c"},
+            {"q": "A convex lens forms a real, diminished point sized image at focus. Then the position of the object is at", "options": ["focus", "infinity", "at 2f", "between f and 2f"], "answer": "b"},
+            {"q": "Power of a lens is –4D, then its focal length is", "options": ["4m", "–40m", "–0.25 m", "–2.5 m"], "answer": "c"},
+            {"q": "In a myopic eye, the image of the object is formed", "options": ["behind the retina", "on the retina", "in front of the retina", "on the blind spot"], "answer": "c"},
+            {"q": "The eye defect 'presbyopia' can be corrected by", "options": ["convex lens", "concave lens", "convex mirror", "Bi focal lenses"], "answer": "d"},
+            {"q": "Which of the following lens would you prefer to use while reading small letters found in a dictionary?", "options": ["A convex lens of focal length 5 cm", "A concave lens of focal length 5 cm", "A convex lens of focal length 10 cm", "A concave lens of focal length 10 cm"], "answer": "a"},
+            {"q": "If VB, VG, VR be the velocity of blue, green and red light respectively in a glass prism, then which of the following statement gives the correct relation?", "options": ["VB = VG = VR", "VB > VG > VR", "VB < VG < VR", "VB < VG > VR"], "answer": "c"},
+            {"q": "The value of universal gas constant", "options": ["3.81 mol⁻¹ K⁻¹", "8.03 mol⁻¹ K⁻¹", "1.38 mol⁻¹ K⁻¹", "8.31 mol⁻¹ K⁻¹"], "answer": "d"},
+            {"q": "If a substance is heated or cooled, the change in mass of that substance is", "options": ["positive", "negative", "zero", "none of the above"], "answer": "c"},
+            {"q": "If a substance is heated or cooled, the linear expansion occurs along the axis of", "options": ["X or –X", "Y or –Y", "both (a) and (b)", "(a) or (b)"], "answer": "c"},
+            {"q": "Temperature is the average ______ of the molecules of a substance", "options": ["difference in K.E and P.E", "sum of P.E and K.E", "difference in T.E and P.E", "difference in K.E and T.E"], "answer": "d"},
+            {"q": "In the Given diagram, the possible direction of heat energy transformation is", "options": ["A←B, A←C, B←C", "A→B, A→C, B→C", "A→B, A←C, B→C", "A←B, A→C, B←C"], "answer": "b"},
+            {"q": "Which of the following is correct?", "options": ["Rate of change of charge is electrical", "Rate of change of charge is current.", "Rate of change of energy is current.", "Rate of power change of current is charge."], "answer": "b"},
+            {"q": "SI unit of resistance is", "options": ["mho", "joule", "ohm", "ohm meter"], "answer": "c"},
+            {"q": "In a simple circuit, why does the bulb glow when you close the switch?", "options": ["The switch produces electricity", "Closing the switch completes the circuit.", "Closing the switch breaks the circuit.", "The bulb is getting charged."], "answer": "b"},
+            {"q": "Kilowatt hour is the unit of", "options": ["resistivity", "conductivity", "electrical energy", "electrical power"], "answer": "c"},
+            {"q": "When a sound wave travels through air, the air particles", "options": ["vibrate along the direction of the wave motion", "vibrate but not in any fixed direction", "vibrate perpendicular to the direction of the wave motion", "do not vibrate"], "answer": "a"},
+            {"q": "Velocity of sound in a gaseous medium is 330 m s⁻¹. If the pressure is increased by 4 times without causing a change in the temperature, the velocity of sound in the gas is", "options": ["330 m s⁻¹", "660 m s⁻¹", "165 ms⁻¹", "990 ms⁻¹"], "answer": "a"},
+            {"q": "The frequency, which is audible to the human ear is", "options": ["50 kHz", "20 kHz", "15000 kHz", "10000 kHz"], "answer": "b"},
+            {"q": "The velocity of sound in air at a particular temperature is 330 m s⁻¹. What will be its value when temperature is doubled and the pressure is halved?", "options": ["330 m s⁻¹", "165 m s⁻¹", "330 x √2 m s⁻¹", "320/√2 ms⁻¹"], "answer": "a"},
+            {"q": "If a sound wave travels with a frequency of 1.25 x 10⁴ Hz 344 ms⁻¹, the wavelength will be", "options": ["27.52 m", "275.2 m", "0.02752 m", "2.752 m"], "answer": "c"},
+            {"q": "The sound waves are reflected from an obstacle into the same medium from which they were incident. Which of the following changes?", "options": ["speed", "frequency", "wavelength", "none of these"], "answer": "d"},
+            {"q": "Velocity of sound in the atmosphere of a planet is 500 m s⁻¹. The minimum distance between the sources of sound and the obstacle to hear the echo, should be", "options": ["17 m", "20 m", "25 m", "50 m"], "answer": "c"},
+            {"q": "Man-made radioactivity is also known as", "options": ["Induced radioactivity", "Spontaneous radioactivity", "Artificial radioactivity", "a & c"], "answer": "d"},
+            {"q": "Unit of radioactivity is _____________", "options": ["roentgen", "curie", "becquerel", "all the above"], "answer": "c"},
+            {"q": "Artificial radioactivity was discovered by_____", "options": ["Bequerel", "Irene Curie", "Roentgen", "Neils Bohr"], "answer": "b"},
+            {"q": "In which of the following, no change in mass number of the daughter nuclei takes place", "options": ["(i) is correct", "(ii) and (iii) are correct", "(i) & (iv) are correct", "(ii) & (iv) are correct"], "answer": "b"},
+            {"q": "____________ isotope is used for the treatment of cancer.", "options": ["Radio Iodine", "Radio Cobalt", "Radio Carbon", "Radio Nickel"], "answer": "b"},
+            {"q": "Gamma radiations are dangerous because", "options": ["it affects eyes & bones", "it affects tissues", "it produces genetic disorder", "it produces enormous amount of heat"], "answer": "c"},
+            {"q": "_____________ aprons are used to protect us from gamma radiations", "options": ["Lead oxide", "Iron", "Lead", "Aluminium"], "answer": "c"},
+            {"q": "Which of the following statements is/are correct?", "options": ["(i) & (ii) are correct", "(ii) & (iii) are correct", "(iv) only correct", "(iii) & (iv) are correct"], "answer": "d"},
+            {"q": "Proton - Proton chain reaction is an example of__________", "options": ["Nuclear fission", "α decay", "Nuclear fusion", "β - decay"], "answer": "c"},
+            {"q": "In the nuclear reaction X → Y the value of A & Z.", "options": ["8, 6", "8, 4", "4, 8", "cannot be determined with the given data"], "answer": "b"},
+            {"q": "Kamini reactor is located at __________", "options": ["Kalpakkam", "Koodankulam", "Mumbai", "Rajasthan"], "answer": "a"},
+            {"q": "Which of the following is/are correct?", "options": ["(i) only correct", "(i) & (ii) are correct", "(iv) only correct", "(iii) & (iv) are correct"], "answer": "b"},
+            {"q": "Which of the following has the smallest mass?", "options": ["6.023 × 10²³ atoms of He", "1 atom of He", "2 g of He", "1 mole atoms of He"], "answer": "b"},
+            {"q": "Which of the following is a triatomic molecule?", "options": ["Glucose", "Helium", "Carbon dioxide", "Hydrogen"], "answer": "c"},
+            {"q": "The volume occupied by 4.4 g of CO2 at S.T.P", "options": ["22.4 litre", "2.24 litre", "0.24 litre", "0.1 litre"], "answer": "b"},
+            {"q": "Mass of 1 mole of Nitrogen atom is", "options": ["28 amu", "14 amu", "28 g", "14 g"], "answer": "d"},
+            {"q": "Which of the following represents 1 amu?", "options": ["Mass of a C-12 atom", "Mass of a hydrogen atom", "1/12 of the mass of a C – 12 atom", "Mass of O-16 atom"], "answer": "c"},
+            {"q": "Which of the following statement is incorrect?", "options": ["One gram of C – 12 contains Avogadro's number of atoms.", "One mole of oxygen gas contains Avogadro's number of molecules", "One mole of hydrogen gas contains Avogadro's number of atoms", "One mole of electrons stands for 6.023 × 10²³ electrons."], "answer": "c"},
+            {"q": "The volume occupied by 1 mole of a diatomic gas at S.T.P is", "options": ["11.2 litre", "5.6 litre", "22.4 litre", "44.8 litre"], "answer": "c"},
+            {"q": "In the nucleus of ²⁰Ca⁴⁰, there are", "options": ["20 protons and 40 neutrons", "20 protons and 20 neutrons", "20 protons and 40 electrons", "40 protons and 20 electrons"], "answer": "b"},
+            {"q": "The gram molecular mass of oxygen molecule is", "options": ["16 g", "18 g", "32 g", "17 g"], "answer": "c"},
+            {"q": "1 mole of any substance contains __________ molecules", "options": ["6.023 × 10²³", "6.023 × 10²³", "3.0115 × 10²³", "12.046 × 10²³"], "answer": "a"},
+            {"q": "The number of periods and groups in the periodic table are__________.", "options": ["6,16", "7,17", "8,18", "7,18"], "answer": "d"},
+            {"q": "The basis of modern periodic law is__________", "options": ["atomic number", "atomic mass", "isotopic mass", "number of neutrons"], "answer": "a"},
+            {"q": "_____ group contains the member of halogen family.", "options": ["17th", "15th", "18th", "16th"], "answer": "a"},
+            {"q": "_____ is a relative periodic property", "options": ["atomic radii", "ionic radii", "electron affinity", "electronegativity"], "answer": "d"},
+            {"q": "Chemical formula of rust is ________.", "options": ["FeO.xH2O", "FeO4.xH2O", "Fe2O3.xH2O", "FeO"], "answer": "c"},
+            {"q": "In the alumino thermic process the role of Al is _____.", "options": ["oxidizing agent", "reducing agent", "hydrogenating agent", "sulphurising agent"], "answer": "b"},
+            {"q": "The process of coating the surface of metal with a thin layer of zinc is called______.", "options": ["painting", "thinning", "galvanization", "electroplating"], "answer": "c"},
+            {"q": "Which of the following have inert gases 2 electrons in the outermost shell", "options": ["He", "Ne", "Ar", "Kr"], "answer": "a"},
+            {"q": "Neon shows zero electron affinity due to _____.", "options": ["stable arrangement of neutrons", "stable configuration of electrons", "reduced size", "increased density"], "answer": "b"},
+            {"q": "______ is an important metal to form amalgam", "options": ["Ag", "Hg", "Mg", "Al"], "answer": "b"},
+            {"q": "A solution is a __________ mixture.", "options": ["homogeneous", "heterogeneous", "homogeneous and heterogeneous", "non homogeneous"], "answer": "d"},
+            {"q": "The number of components in a binary solution is _____________", "options": ["2", "3", "4", "5"], "answer": "a"},
+            {"q": "Which of the following is the universal solvent?", "options": ["Acetone", "Benzene", "Water", "Alcohol"], "answer": "c"},
+            {"q": "A solution in which no more solute can be dissolved in a definite amount of solvent at a given temperature is called ___________", "options": ["Saturated solution", "Un saturated solution", "Super saturated solution", "Dilute solution"], "answer": "a"},
+            {"q": "Identify the non aqueous solution.", "options": ["sodium chloride in water", "glucose in water", "copper sulphate in water", "sulphur in carbon di-sulphide"], "answer": "d"},
+            {"q": "When pressure is increased at constant temperature the solubility of gases in liquid", "options": ["No change", "increases", "decreases", "no reaction"], "answer": "b"},
+            {"q": "Solubility of NaCl in 100 ml water is 36 g. If 25 g of salt is dissolved in 100 ml of water how much more salt is required for saturation _____________", "options": ["12g", "11g", "16g", "20g"], "answer": "b"},
+            {"q": "A 25% alcohol solution means", "options": ["25 ml alcohol in 100 ml of water", "25 ml alcohol in 25 ml of water", "25 ml alcohol in 75 ml of water", "75 ml alcohol in 25 ml of water"], "answer": "c"},
+            {"q": "Deliquescence is due to __________", "options": ["Strong affinity to water", "Less affinity to water", "Strong hatred to water", "Inertness to water"], "answer": "a"},
+            {"q": "Which of the following is hygroscopic in nature?", "options": ["ferric chloride", "copper sulphate penta hydrate", "silica gel", "none of the above"], "answer": "c"},
+            {"q": "H2(g) + Cl2(g) → 2HCl(g) is a", "options": ["Decomposition Reaction", "Combination Reaction", "Single Displacement Reaction", "Double Displacement Reaction"], "answer": "b"},
+            {"q": "Photolysis is a decomposition reaction caused by", "options": ["heat", "electricity", "light", "mechanical energy"], "answer": "c"},
+            {"q": "The reaction between carbon and oxygen is represented by C(s) + O2(g) → CO2(g) + Heat. In which of the type(s), the above reaction can be classified?", "options": ["i and ii", "i and iv", "i, ii and iii", "i, ii and iv"], "answer": "a"},
+            {"q": "The chemical equation Na2SO4(aq) + BaCl2(aq) → BaSO4↓(s) + 2NaCl(aq) represents which of the following types of reaction?", "options": ["Neutralisation", "Combustion", "Precipitation", "Single displacement"], "answer": "c"},
+            {"q": "Which of the following statements are correct about a chemical equilibrium?", "options": ["i, ii and iii", "i, ii and iv", "ii, iii and iv", "i, iii and iv"], "answer": "b"},
+            {"q": "A single displacement reaction is represented by X(s) + 2HCl(aq) → XCl2(aq) + H2(g). Which of the following(s) could be X.", "options": ["i and ii", "ii and iii", "iii and iv", "i and iv"], "answer": "d"},
+            {"q": "Which of the following is not an element + element → compound type reaction?", "options": ["C(s) + O2(g) → CO2(g)", "2K(s) + Br2(l) → 2KBr(s)", "2CO(g) + O2(g) → 2CO2(g)", "4Fe(s) + 3O2(g) → 2Fe2O3(s)"], "answer": "c"},
+            {"q": "Which of the following represents a precipitation reaction?", "options": ["A(s) + B(s) → C(s) + D(s)", "A(s) + B(aq) → C(aq) + D(l)", "A(aq) + B(aq) → C(s) + D(aq)", "A(aq) + B(s) → C(aq) + D(l)"], "answer": "d"},
+            {"q": "The pH of a solution is 3. Its [OH–] concentration is", "options": ["1 × 10⁻³ M", "3M", "1 × 10⁻¹¹ M", "11 M"], "answer": "c"},
+            {"q": "Powdered CaCO3 reacts more rapidly than flaky CaCO3 because of", "options": ["large surface area", "high pressure", "high concentration", "high temperature"], "answer": "a"},
+            {"q": "The molecular formula of an open chain organic compound is C3H6. The class of the compound is", "options": ["alkane", "alkene", "alkyne", "alcohol"], "answer": "b"},
+            {"q": "The IUPAC name of an organic compound is 3-Methyl butan-1-ol. What type compound it is?", "options": ["Aldehyde", "Carboxylic acid", "Ketone", "Alcohol"], "answer": "d"},
+            {"q": "The secondary suffix used in IUPAC nomenclature of an aldehyde is ____", "options": ["- ol", "– oic acid", "– al", "- one"], "answer": "c"},
+            {"q": "Which of the following pairs can be the successive members of a homologous series?", "options": ["C3H8 and C2H2", "C2H2 and C4H10", "CH4 and C2H4", "C2H5OH and C3H6"], "answer": "b"},
+            {"q": "C2H5OH + 3O2 → 2CO2 + 3H2O is a", "options": ["Reduction of ethanol", "Combustion of ethanol", "Oxidation of ethanoic acid", "Oxidation of ethanal"], "answer": "b"},
+            {"q": "Rectified spirit is an aqueous solution which contains about _______ of ethanol", "options": ["95.5 %", "75.5 %", "55.5 %", "45.5 %"], "answer": "a"},
+            {"q": "Which of the following are used as anaesthetics?", "options": ["Carboxylic acids", "Ethers", "Esters", "Aldehydes"], "answer": "b"},
+            {"q": "TFM in soaps represents ___________ content in soap", "options": ["mineral", "vitamin", "fatty acid", "carbohydrate"], "answer": "c"},
+            {"q": "Which of the following statements is wrong about detergents?", "options": ["It is a sodium salt of long chain fatty acids", "It is sodium salts of sulphonic acids", "The ionic part in a detergent is –SO3–Na+", "It is effective even in hard water."], "answer": "a"},
+            {"q": "Casparian strips are present in the _____________ of the root.", "options": ["cortex", "pith", "pericycle", "endodermis"], "answer": "d"},
+            {"q": "The endarch condition is the characteristic feature of", "options": ["root", "stem", "leaves", "flower"], "answer": "b"},
+            {"q": "The xylem and phloem arranged side by side on same radius is called _________", "options": ["radial", "amphivasal", "conjoint", "None of these"], "answer": "a"},
+            {"q": "Which is formed during anaerobic respiration", "options": ["Carbohydrate", "Ethyl alcohol", "Acetyl CoA", "Pyruvate"], "answer": "b"},
+            {"q": "Kreb's cycle takes place in", "options": ["chloroplast", "mitochondrial matrix", "stomata", "inner mitochondrial membrane"], "answer": "b"},
+            {"q": "Oxygen is produced at what point during photosynthesis ?", "options": ["when ATP is converted to ADP", "when CO2 is fixed", "when H2O is splitted", "All of these"], "answer": "c"},
+            {"q": "In leech locomotion is performed by", "options": ["Anterior sucker", "Posterior sucker", "Setae", "None of the above"], "answer": "b"},
+            {"q": "The segments of leech are known as", "options": ["Metameres (somites)", "Proglottids", "Strobila", "All the above"], "answer": "a"},
+            {"q": "Pharyngeal ganglion in leech is a part of", "options": ["Excretory system", "Nervous system", "Reproductive system", "Respiratory system"], "answer": "b"},
+            {"q": "The brain of leech lies above the", "options": ["Mouth", "Buccal Cavity", "Pharynx", "Crop"], "answer": "c"},
+            {"q": "The body of leech has", "options": ["23 segments", "23 segments", "38 segments", "30 segments"], "answer": "c"},
+            {"q": "Mammals are ______________ animals.", "options": ["Cold blooded", "Warm blooded", "Poikilothermic", "All the above"], "answer": "b"},
+            {"q": "The animals which give birth to young ones are", "options": ["Oviparous", "Viviparous", "Ovoviviparous", "All the above"], "answer": "b"},
+            {"q": "Active transport involves", "options": ["movement of molecules from lower to higher concentration", "expenditure of energy", "it is an uphill task", "all of the above"], "answer": "d"},
+            {"q": "Water which is absorbed by roots is transported to aerial parts of the plant through", "options": ["cortex", "epidermis", "phloem", "xylem"], "answer": "d"},
+            {"q": "During transpiration there is loss of", "options": ["carbon dioxide", "oxygen", "water", "none of the above"], "answer": "c"},
+            {"q": "Root hairs are", "options": ["cortical cell", "projection of epidermal cell", "unicellular", "both b and c"], "answer": "d"},
+            {"q": "Which of the following process requires energy?", "options": ["active transport", "diffusion", "osmosis", "all of them"], "answer": "a"},
+            {"q": "The wall of human heart is made of", "options": ["Endocardium", "Epicardium", "Myocardium", "All of the above"], "answer": "c"},
+            {"q": "Which is the sequence of correct blood flow", "options": ["ventricle - atrium - vein - arteries", "atrium - ventricle - veins - arteries", "atrium - ventricle - arteries - vein", "ventricles - vein - atrium - arteries"], "answer": "c"},
+            {"q": "A patient with blood group O was injured in an accident and has blood loss. Which blood group the doctor should effectively use for transfusion in this condition?", "options": ["O group", "AB group", "A or B group", "all blood group"], "answer": "a"},
+            {"q": "'Heart of heart' is called", "options": ["SA node", "AV node", "Purkinje fibres", "Bundle of His"], "answer": "a"},
+            {"q": "Which one of the following regarding blood composition is correct", "options": ["Plasma - Blood + Lymphocyte", "Serum - Blood + Fibrinogen", "Lymph - Plasma + RBC + WBC", "Blood - Plasma + RBC+ WBC +Platelets"], "answer": "d"},
+            {"q": "Bipolar neurons are found in", "options": ["retina of eye", "cerebral cortex", "embryo", "respiratory epithelium"], "answer": "a"},
+            {"q": "Site for processing of vision, hearing, memory, speech, intelligence and thought is", "options": ["kidney", "ear", "brain", "lungs"], "answer": "c"},
+            {"q": "In reflex action, the reflex arc is formed by", "options": ["brain, spinal cord, muscle", "receptor, muscle, spinal cord", "muscle, receptor, brain", "receptor, spinal cord, muscle"], "answer": "d"},
+            {"q": "Dendrites transmit impulse ______ cell body and axon transmit impulse ______ cell body.", "options": ["away from, away from", "towards, away from", "towards,towards", "away from, towards"], "answer": "b"},
+            {"q": "The outer most of the three cranial meninges is", "options": ["arachnoid membrane", "piamater", "duramater", "myelin sheath"], "answer": "c"},
+            {"q": "There are ________ pairs of cranial nerves and _______ pairs of spinal nerves.", "options": ["12, 31", "31, 12", "12, 13", "12, 21"], "answer": "a"},
+            {"q": "The neurons which carries impulse from the central nervous system to the muscle fibre.", "options": ["afferent neurons", "association neuron", "efferent neuron", "unipolar neuron"], "answer": "c"},
+            {"q": "Which nervous band connects the two cerebral hemispheres of brain?", "options": ["thalamus", "hypothalamus", "corpus callosum", "pons"], "answer": "c"},
+            {"q": "Node of Ranvier is found in", "options": ["muscles", "axons", "dendrites", "cyton"], "answer": "b"},
+            {"q": "Vomiting centre is located in", "options": ["medulla oblongata", "stomach", "cerebrum", "hypothalamus"], "answer": "a"},
+            {"q": "Nerve cells do not possess", "options": ["neurilemma", "sarcolemma", "axon", "dendrites"], "answer": "b"},
+            {"q": "A person who met with an accident lost control of body temperature, water balance, and hunger. Which of the following part of brain is supposed to be damaged?", "options": ["Medulla oblongata", "cerebrum", "pons", "hypothalamus"], "answer": "d"},
+            {"q": "Gibberellins cause:", "options": ["Shortening of genetically tall plants", "Elongation of dwarf plants", "Promotion of rooting", "Yellowing of young leaves"], "answer": "b"},
+            {"q": "The hormone which has positive effect on apical dominance is:", "options": ["Cytokinin", "Auxin", "Gibberellin", "Ethylene"], "answer": "b"},
+            {"q": "Which one of the following hormones is naturally not found in plants.", "options": ["2, 4-D", "GA3", "Gibberellin", "IAA"], "answer": "a"},
+            {"q": "Avena coleoptile test was conducted by", "options": ["Darwin", "N. Smit", "Paal", "F.W. Went"], "answer": "d"},
+            {"q": "To increase the sugar production in sugarcanes they are sprayed with _______", "options": ["Auxin", "Cytokinin", "Gibberellins", "Ethylene"], "answer": "c"},
+            {"q": "LH is secreted by", "options": ["Adrenal gland", "Thyroid gland", "Anterior pituitary", "Hypothalamus."], "answer": "c"},
+            {"q": "Identify the exocrine gland", "options": ["Pituitary gland", "Adrenal gland", "Salivary gland", "Thyroid gland"], "answer": "c"},
+            {"q": "Which organ acts as both exocrine gland as well as endocrine gland", "options": ["Pancreas", "Kidney", "Liver", "Lungs"], "answer": "a"},
+            {"q": "Which one is referred as "Master Gland"?", "options": ["Pineal gland", "Pituitary gland", "Thyroid gland", "Adrenal gland"], "answer": "b"},
+            {"q": "The plant which propagates with the help of its leaves is ___________", "options": ["Onion", "Neem", "Ginger", "Bryophyllum"], "answer": "d"},
+            {"q": "Asexual reproduction takes place through budding in ___________", "options": ["Amoeba", "Yeast", "Plasmodium", "Bacteria"], "answer": "b"},
+            {"q": "Syngamy results in the formation of____________", "options": ["Zoospores", "Conidia", "Conidia", "Chlamydospores"], "answer": "a"},
+            {"q": "The essential parts of a flower are__________", "options": ["Calyx and Corolla", "Calyx and Androecium", "Corolla and Gynoecium", "Androecium and Gynoecium"], "answer": "d"},
+            {"q": "Anemophilous flowers have __________", "options": ["Sessile stigma", "Small smooth stigma", "Colored flower", "Large feathery stigma"], "answer": "d"},
+            {"q": "Male gametes in angiosperms are formed by the division of ___________", "options": ["Generative cell", "Vegetative cell", "Microspore mother cell", "Microspore"], "answer": "a"},
+            {"q": "What is true of gametes?", "options": ["They are diploid", "They give rise to gonads", "They produce hormones", "They are formed from gonads"], "answer": "d"},
+            {"q": "A single highly coiled tube where sperms are stored, get concentrated and mature is known as", "options": ["Epididymis", "Vasa efferentia", "Vas deferens", "Seminiferous tubules"], "answer": "a"},
+            {"q": "The large elongated cells that provide nutrition to developing sperms are", "options": ["Primary germ cells", "Sertoli cells", "Leydig cells", "Spermatogonia"], "answer": "b"},
+            {"q": "Estrogen is secreted by", "options": ["Anterior pituitary", "Primary follicle", "Graffian follicle", "Graffian follicle"], "answer": "c"},
+            {"q": "Which one of the following is an IUCD?", "options": ["Copper – T", "Oral pills", "Diaphragm", "Tubectomy"], "answer": "a"},
+            {"q": "According to Mendel alleles have the following character", "options": ["Pair of genes", "Responsible for character", "Production of gametes", "Recessive factors"], "answer": "a"},
+            {"q": "9 : 3 : 3 : 1 ratio is due to", "options": ["Segregation", "Crossing over", "Independent assortment", "Recessiveness"], "answer": "c"},
+            {"q": "The region of the chromosome where the spindle fibres get attached during cell division", "options": ["Chromomere", "Centrosome", "Centromere", "Chromonema"], "answer": "c"},
+            {"q": "The centromere is found at the centre of the ________________ chromosome", "options": ["Telocentric", "Metacentric", "Sub-metacentric", "Acrocentric"], "answer": "b"},
+            {"q": "The _____________ units form the backbone of the DNA.", "options": ["5 carbon sugar", "Phosphate", "Nitrogenous bases", "Sugar phosphate"], "answer": "d"},
+            {"q": "Okasaki fragments are joined together by ___________________.", "options": ["Helicase", "DNA polymerase", "RNA primer", "DNA ligase"], "answer": "d"},
+            {"q": "The number of chromosomes found in human beings are __________________.", "options": ["22 pairs of autosomes and 1 pair of allosomes", "22 autosomes and 1 allosome", "46 autosomes", "46 autosomes and 1 pair of allosomes."], "answer": "a"},
+            {"q": "The loss of one or more chromosome in a ploidy is called_____________.", "options": ["Tetraploidy", "Aneuploidy", "Euploidy", "polyploidy"], "answer": "b"},
+            {"q": "Biogenetic law states that ___________", "options": ["Ontogeny and phylogeny go together", "Ontogeny recapitulates phylogeny", "Phylogeny recapitulates ontogeny", "There is no relationship between phylogeny and ontogeny"], "answer": "b"},
+            {"q": "The 'use and disuse theory' was proposed by __________.", "options": ["Charles Darwin", "Ernst Haeckel", "Jean Baptiste Lamarck", "Gregor Mendel"], "answer": "c"},
+            {"q": "Paleontologists deal with", "options": ["Embryological evidences", "Fossil evidences", "Vestigial organ evidences", "All the above"], "answer": "b"},
+            {"q": "The best way of direct dating fossils of recent origin is by", "options": ["Radio-carbon method", "Uranium lead method", "Potassium-argon method", "Both (a) and (c)"], "answer": "a"},
+            {"q": "The term Ethnobotany was coined by", "options": ["Khorana", "J.W. Harsbberger", "Ronald Ross", "Hugo de Vries"], "answer": "b"},
+            {"q": "Which method of crop improvement can be practised by a farmer if he is inexperienced?", "options": ["clonal selection", "mass selection", "pureline selection", "hybridisation"], "answer": "b"},
+            {"q": "Pusa Komal is a disease resistant variety of _________.", "options": ["sugarcane", "rice", "cow pea", "maize"], "answer": "c"},
+            {"q": "Himgiri developed by hybridisation and selection for disease resistance against rust pathogens is a variety of _______.", "options": ["chilli", "maize", "sugarcane", "wheat"], "answer": "d"},
+            {"q": "The miracle rice which saved millions of lives and celebrated its 50th birthday is _______.", "options": ["IR 8", "IR 24", "Atomita 2", "Ponni"], "answer": "a"},
+            {"q": "Which of the following is used to produce products useful to humans by biotechnology techniques?", "options": ["enzyme from organism", "live organism", "vitamins", "both (a) and (b)"], "answer": "d"},
+            {"q": "We can cut the DNA with the help of", "options": ["scissors", "restriction endonucleases", "knife", "RNAase"], "answer": "b"},
+            {"q": "rDNA is a", "options": ["vector DNA", "circular DNA", "recombinant of vector DNA and desired DNA", "satellite DNA"], "answer": "c"},
+            {"q": "DNA fingerprinting is based on the principle of identifying _______ sequences of DNA", "options": ["single stranded", "mutated", "polymorphic", "repititive"], "answer": "c"},
+            {"q": "Organisms with modified endogenous gene or a foregin gene are also known as", "options": ["transgenic organsims", "genetically modified", "mutated", "both a and b"], "answer": "d"},
+            {"q": "In a hexaploid wheat( 2n = 6 x = 42 ) the haploid (n) and the basic(x) number of chromosomes are", "options": ["n = 7 and x = 21", "n = 21 and x = 21", "n = 7 and x = 7", "n = 21 and x = 7"], "answer": "d"},
+            {"q": "Tobacco consumption is known to stimulate secretion of adrenaline. The component causing this could be", "options": ["Nicotine", "Tannic acid", "Curcumin", "heptin"], "answer": "a"},
+            {"q": "World 'No Tobacco Day' is observed on", "options": ["May 31", "June 6", "April 22", "October 2"], "answer": "a"},
+            {"q": "Cancer cells are more easily damaged by radiations than normal cells because they are", "options": ["Different in structure", "Non dividing", "Starved mutation", "Undergoing rapid division"], "answer": "d"},
+            {"q": "Which type of cancer affects lymph nodes and spleen?", "options": ["Carcinoma", "Sarcoma", "Leukemia", "Lymphoma"], "answer": "d"},
+            {"q": "Excessive consumption of alcohol leads to", "options": ["Loss of memory", "Cirrhosis of liver", "State of hallucination", "Supression of brain"], "answer": "b"},
+            {"q": "Coronary heart disease is due to", "options": ["Streptococci bacteria", "Inflammation of pericardium", "Weakening of heart valves", "Insufficient blood supply to heart muscles"], "answer": "d"},
+            {"q": "Cancer of the epithelial cells is called", "options": ["Leukemia", "Sarcoma", "Carcinoma", "Lipoma"], "answer": "c"},
+            {"q": "Metastasis is associated with", "options": ["Malignant tumour", "Benign tumour", "Both (a) and (b)", "Crown gall tumour"], "answer": "a"},
+            {"q": "Polyphagia is a condition seen in", "options": ["Obesity", "Diabetes mellitus", "Diabetes insipidus", "AIDS"], "answer": "b"},
+            {"q": "Where does alcohol effect immediately after drinking?", "options": ["eyes", "auditory region", "liver", "central nervous system"], "answer": "d"},
+            {"q": "Which of the following is / are a fossil fuel?", "options": ["i only", "i only ii", "ii and iii", "i, ii and iii"], "answer": "d"},
+            {"q": "What are the steps will you adopt for better waste management?", "options": ["reduce the amount of waste formed", "reuse the waste", "recycle the waste", "all of the above"], "answer": "d"},
+            {"q": "The gas released from vehicles exhaust are", "options": ["i and ii", "i and iii", "ii and iii", "i, ii and iii"], "answer": "d"},
+            {"q": "Soil erosion can be prevented by", "options": ["deforestation", "afforestion", "over growing", "removal of vegetation"], "answer": "b"},
+            {"q": "A renewable source of energy is", "options": ["petroleum", "coal", "nuclear fuel", "trees"], "answer": "d"},
+            {"q": "Soil erosion is more where there is", "options": ["no rain fall", "low rainfal", "rain fall is high", "none of these"], "answer": "c"},
+            {"q": "An inexhaustible resources is", "options": ["wind power", "soil fertility", "wild life", "all of the above"], "answer": "a"},
+            {"q": "Common energy source in village is", "options": ["electricity", "coal", "biogas", "wood and animal dung"], "answer": "d"},
+            {"q": "Green house effect refers to", "options": ["cooling of earth", "trapping of UV rays", "cultivation of plants", "warming of earth"], "answer": "d"},
+            {"q": "A cheap, conventional, commercial and inexhaustible source of energy is", "options": ["hydropower", "solar energy", "wind energy", "thermal energy"], "answer": "a"},
+            {"q": "Global warming will cause", "options": ["raise in level of oceans", "melting of glaciers", "sinking of islands", "all of these"], "answer": "d"},
+            {"q": "Which of the following statement is wrong with respect to wind energy", "options": ["wind energy is a renewable energy", "the blades of wind mill are operated with the help of electric motor", "production of wind energy is pollution free", "usage of wind energy can reduce the consumption of fossil fuels."], "answer": "b"},
+            {"q": "Which software is used to create animation?", "options": ["Paint", "PDF", "MS Word", "Scratch"], "answer": "d"},
+            {"q": "All files are stored in the _____________", "options": ["Folder", "box", "Pai", "scanner"], "answer": "a"},
+            {"q": "Which is used to build scripts?", "options": ["Script area", "Block palette", "stage", "sprite"], "answer": "a"},
+            {"q": "Which is used to edit programs?", "options": ["Inkscape", "script editor", "stage", "sprite"], "answer": "b"},
+            {"q": "Where you will create category of blocks?", "options": ["Block palette", "Block menu", "Script area", "sprite"], "answer": "b"}
+        ];
+
+        let stats = {
+            attempted: 0,
+            correct: 0,
+            wrong: 0
+        };
+
+        function createQuiz() {
+            const container = document.getElementById('questionsContainer');
+            
+            questions.forEach((question, index) => {
+                const card = document.createElement('div');
+                card.className = 'question-card';
+                card.id = `question-${index}`;
+                
+                let optionsHTML = '';
+                question.options.forEach((option, optIndex) => {
+                    const optionLetter = String.fromCharCode(97 + optIndex); // a, b, c, d
+                    optionsHTML += `
+                        <div class="option" data-answer="${optionLetter}" onclick="checkAnswer(${index}, '${optionLetter}', this)">
+                            <span><strong>${optionLetter})</strong> ${option}</span>
+                        </div>
+                    `;
+                });
+                
+                card.innerHTML = `
+                    <span class="question-number">Question ${index + 1}</span>
+                    <div class="question-text">${question.q}</div>
+                    <div class="options">
+                        ${optionsHTML}
+                    </div>
+                    <div class="question-score" id="score-${index}"></div>
+                `;
+                
+                container.appendChild(card);
+            });
+        }
+
+        function checkAnswer(questionIndex, selectedAnswer, element) {
+            // Hide scroll indicator on first answer
+            if (stats.attempted === 0) {
+                const scrollIndicator = document.querySelector('.scroll-indicator');
+                if (scrollIndicator) {
+                    scrollIndicator.style.display = 'none';
+                }
+            }
+            
+            // Check if already answered
+            const card = document.getElementById(`question-${questionIndex}`);
+            const options = card.querySelectorAll('.option');
+            
+            // If any option is already marked, don't allow clicking
+            let alreadyAnswered = false;
+            options.forEach(opt => {
+                if (opt.classList.contains('correct') || opt.classList.contains('wrong')) {
+                    alreadyAnswered = true;
+                }
+            });
+            
+            if (alreadyAnswered) return;
+            
+            const correctAnswer = questions[questionIndex].answer;
+            const scoreDiv = document.getElementById(`score-${questionIndex}`);
+            
+            // Disable all options
+            options.forEach(opt => {
+                opt.classList.add('disabled');
+                opt.style.cursor = 'not-allowed';
+            });
+            
+            // Update stats
+            stats.attempted++;
+            
+            if (selectedAnswer === correctAnswer) {
+                element.classList.add('correct');
+                stats.correct++;
+                scoreDiv.className = 'question-score correct-score show';
+                scoreDiv.innerHTML = '✓ Correct! +1 Point';
+            } else {
+                element.classList.add('wrong');
+                stats.wrong++;
+                scoreDiv.className = 'question-score wrong-score show';
+                scoreDiv.innerHTML = '✗ Wrong! Correct answer: ' + correctAnswer.toUpperCase();
+                
+                // Highlight correct answer
+                options.forEach(opt => {
+                    if (opt.dataset.answer === correctAnswer) {
+                        opt.classList.add('correct');
+                    }
+                });
+            }
+            
+            updateScoreboard();
+        }
+
+        function updateScoreboard() {
+            document.getElementById('attempted').textContent = stats.attempted;
+            document.getElementById('correct').textContent = stats.correct;
+            document.getElementById('wrong').textContent = stats.wrong;
+            document.getElementById('score').textContent = `${stats.correct}/202`;
+            
+            // Update progress bar
+            const progress = (stats.attempted / 202) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+        }
+
+        // Initialize quiz on page load
+        window.onload = function() {
+            createQuiz();
+        };
+    </script>
+</body>
+</html>
